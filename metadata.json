@@ -1,0 +1,6 @@
+{
+  "name": "KINETIX SOLE",
+  "description": "KINETIX SOLE — Curated Footwear 2027. Precision boys and girls sneakers, running, gym training, lifestyle, and court athletic shoes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

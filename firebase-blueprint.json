@@ -1,0 +1,451 @@
+{
+  "entities": {
+    "Shoe": {
+      "title": "Shoe",
+      "description": "Boys, girls, or unisex athletic or lifestyle shoe product (strictly no slippers or sandals).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "brandLine": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "style": {
+          "type": "string",
+          "enum": ["Sneakers", "Running", "Gym & Training", "Lifestyle", "Court & Athletic"]
+        },
+        "gender": { "type": "string", "enum": ["Boys", "Girls", "Unisex"] },
+        "description": { "type": "string", "minLength": 10, "maxLength": 1500 },
+        "colorway": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "price": { "type": "number" },
+        "regularPrice": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 2000 },
+        "visualTheme": { "type": "string", "maxLength": 64 },
+        "isTrending": { "type": "boolean" },
+        "isHero": { "type": "boolean" },
+        "offerLabel": { "type": "string", "maxLength": 60 },
+        "offerEndsAt": { "type": "string", "maxLength": 64 },
+        "totalStock": { "type": "integer" },
+        "sizes": { "type": "array" },
+        "specs": { "type": "object" },
+        "bundleIds": { "type": "array" },
+        "ratingAvg": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["active", "draft", "archived"] },
+        "source": { "type": "string", "enum": ["curated", "manual", "imported", "connector"] },
+        "buyerPlan": { "type": "string", "enum": ["Standard Retail", "VIP Early Drop", "Bulk & Catering Ready", "All Plans"] },
+        "colorSwatches": { "type": "array" },
+        "connectorId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "name",
+        "brandLine",
+        "style",
+        "gender",
+        "description",
+        "colorway",
+        "price",
+        "regularPrice",
+        "imageUrl",
+        "sizes",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ShoeEconomics": {
+      "title": "ShoeEconomics",
+      "description": "Owner-only margin, wholesale cost, fulfillment, ROAS, and supplier/partner link metrics per shoe.",
+      "type": "object",
+      "properties": {
+        "shoeId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "costPrice": { "type": "number" },
+        "shippingCost": { "type": "number" },
+        "platformFeePercent": { "type": "number" },
+        "targetMarginPercent": { "type": "number" },
+        "supplierName": { "type": "string", "maxLength": 100 },
+        "supplierUrl": { "type": "string", "maxLength": 500 },
+        "commissionPercent": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shoeId", "costPrice", "shippingCost", "platformFeePercent", "targetMarginPercent", "updatedAt"]
+    },
+    "StoreConfig": {
+      "title": "StoreConfig",
+      "description": "Publicly readable storefront branding, policies, payment methods, and future-ready layout configuration.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "tagline": { "type": "string", "maxLength": 140 },
+        "originStory": { "type": "string", "maxLength": 2000 },
+        "usp": { "type": "string", "maxLength": 500 },
+        "currency": { "type": "string", "enum": ["INR", "USD"] },
+        "freeShippingThreshold": { "type": "number" },
+        "standardShippingFee": { "type": "number" },
+        "layoutMode": { "type": "string", "enum": ["editorial", "grid-first"] },
+        "bannerEnabled": { "type": "boolean" },
+        "bannerTitle": { "type": "string", "maxLength": 120 },
+        "bannerEndsAt": { "type": "string", "maxLength": 64 },
+        "paymentMethods": { "type": "array" },
+        "shippingPolicyEn": { "type": "string", "maxLength": 3000 },
+        "shippingPolicyMl": { "type": "string", "maxLength": 3000 },
+        "returnsPolicyEn": { "type": "string", "maxLength": 3000 },
+        "returnsPolicyMl": { "type": "string", "maxLength": 3000 },
+        "privacyPolicyEn": { "type": "string", "maxLength": 3000 },
+        "privacyPolicyMl": { "type": "string", "maxLength": 3000 },
+        "launchMode": { "type": "string", "enum": ["live", "pre-launch"] },
+        "launchAt": { "type": "string", "maxLength": 64 },
+        "launchTitle": { "type": "string", "maxLength": 140 },
+        "launchSubtitle": { "type": "string", "maxLength": 400 },
+        "syncVersion": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["brandName", "currency", "layoutMode", "paymentMethods", "updatedAt"]
+    },
+    "AdminSecurityConfig": {
+      "title": "AdminSecurityConfig",
+      "description": "Owner-only security config holding salted PIN hash and automation thresholds.",
+      "type": "object",
+      "properties": {
+        "pinHash": { "type": "string", "minLength": 16, "maxLength": 256 },
+        "pinSalt": { "type": "string", "minLength": 8, "maxLength": 128 },
+        "autoApproveImports": { "type": "boolean" },
+        "abandonedCartReminderMinutes": { "type": "integer" },
+        "lowStockThreshold": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["pinHash", "pinSalt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated shopper profile with strict owner-only PII access.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "defaultAddress": { "type": "string", "maxLength": 400 },
+        "preferredSize": { "type": "string", "maxLength": 16 },
+        "language": { "type": "string", "enum": ["en", "ml"] },
+        "favorites": { "type": "array" },
+        "role": { "type": "string", "enum": ["customer"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Real customer shoe order with itemized footwear SKUs, payment method, and tracking status.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "customerEmail": { "type": "string", "maxLength": 160 },
+        "customerPhone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "shippingAddress": { "type": "string", "minLength": 8, "maxLength": 500 },
+        "postalCode": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["UPI", "Card", "NetBanking", "Wallet", "COD"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "paid", "refunded"] },
+        "fulfillmentStatus": {
+          "type": "string",
+          "enum": ["placed", "confirmed", "packed", "shipped", "delivered", "cancelled"]
+        },
+        "trackingCode": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "orderNumber",
+        "customerName",
+        "customerEmail",
+        "customerPhone",
+        "shippingAddress",
+        "postalCode",
+        "items",
+        "subtotal",
+        "totalAmount",
+        "paymentMethod",
+        "paymentStatus",
+        "fulfillmentStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified customer review on a specific shoe SKU.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shoeId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "rating": { "type": "integer" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "comment": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "fitFeedback": { "type": "string", "enum": ["Runs Small", "True to Size", "Runs Large"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "shoeId", "userId", "authorName", "rating", "title", "comment", "createdAt"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Customer inquiry for size/fit questions, stock availability, order/partner queries, or custom shoe requests.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "contact": { "type": "string", "minLength": 4, "maxLength": 160 },
+        "topic": {
+          "type": "string",
+          "enum": ["Size & Fit", "Stock & Availability", "Order & Partner Query", "Custom Shoe Request"]
+        },
+        "shoeId": { "type": "string", "maxLength": 128 },
+        "shoeName": { "type": "string", "maxLength": 120 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["new", "replied", "resolved"] },
+        "adminReply": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "customerName",
+        "contact",
+        "topic",
+        "message",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CateringRequest": {
+      "title": "CateringRequest",
+      "description": "Owner/Admin-only bulk, event, team, institutional, and group footwear supply arrangement record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "organizationName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "contactName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "contactInfo": { "type": "string", "minLength": 4, "maxLength": 160 },
+        "eventType": {
+          "type": "string",
+          "enum": ["Sports Team", "School & Institutional", "Corporate Event", "Tournament & Marathon", "Group & Celebration"]
+        },
+        "quantity": { "type": "integer" },
+        "preferredGender": {
+          "type": "string",
+          "enum": ["Boys", "Girls", "Unisex", "Mixed Boys & Girls"]
+        },
+        "preferredStyle": {
+          "type": "string",
+          "enum": ["Sneakers", "Running", "Gym & Training", "Lifestyle", "Court & Athletic", "Mixed Performance"]
+        },
+        "sizeBreakdown": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "eventDate": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "deliveryLocation": { "type": "string", "minLength": 4, "maxLength": 300 },
+        "budgetNotes": { "type": "string", "maxLength": 800 },
+        "estimatedPerPair": { "type": "number" },
+        "estimatedTotal": { "type": "number" },
+        "discountPercent": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["new", "quoted", "confirmed", "fulfilled", "cancelled"]
+        },
+        "adminNotes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "organizationName",
+        "contactName",
+        "contactInfo",
+        "eventType",
+        "quantity",
+        "preferredGender",
+        "preferredStyle",
+        "sizeBreakdown",
+        "eventDate",
+        "deliveryLocation",
+        "estimatedPerPair",
+        "estimatedTotal",
+        "discountPercent",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AbandonedCart": {
+      "title": "AbandonedCart",
+      "description": "Active cart persisted per signed-in customer for cross-device continuity and admin recovery.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerEmail": { "type": "string", "maxLength": 160 },
+        "customerName": { "type": "string", "maxLength": 100 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "reminderSent": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerEmail", "items", "subtotal", "updatedAt"]
+    },
+    "VipSubscriber": {
+      "title": "VipSubscriber",
+      "description": "Verified drop alert subscriber.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "name": { "type": "string", "maxLength": 100 },
+        "preferredGender": { "type": "string", "enum": ["Boys", "Girls", "Unisex"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "createdAt"]
+    },
+    "AdminNotification": {
+      "title": "AdminNotification",
+      "description": "Owner-only notification log for orders, inquiries, catering, imports, reviews, and stock alerts.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["order", "stock", "review", "import", "visitor", "inquiry", "catering", "finance", "error"] },
+        "title": { "type": "string", "maxLength": 140 },
+        "message": { "type": "string", "maxLength": 400 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "type", "title", "message", "read", "createdAt"]
+    },
+    "SupplierImport": {
+      "title": "SupplierImport",
+      "description": "Pending or approved trending shoe discovered from external supplier feed/CSV/JSON.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "style": { "type": "string", "maxLength": 60 },
+        "gender": { "type": "string", "enum": ["Boys", "Girls", "Unisex"] },
+        "costPrice": { "type": "number" },
+        "suggestedPrice": { "type": "number" },
+        "supplierName": { "type": "string", "maxLength": 100 },
+        "supplierUrl": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "style", "gender", "costPrice", "suggestedPrice", "status", "createdAt"]
+    },
+    "AutomationConnector": {
+      "title": "AutomationConnector",
+      "description": "External company, supplier feed, REST API, or webhook connector configuration managed by store owner.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "connectorType": { "type": "string", "enum": ["feed_url", "rest_api", "webhook", "csv_json"] },
+        "endpointUrl": { "type": "string", "maxLength": 500 },
+        "autoPublishMode": { "type": "string", "enum": ["auto_publish", "admin_approval"] },
+        "buyerPlanAlignment": {
+          "type": "string",
+          "enum": ["Standard Retail", "VIP Early Drop", "Bulk & Catering Ready", "All Plans"]
+        },
+        "autoCreateSlide": { "type": "boolean" },
+        "shippingCost": { "type": "number" },
+        "platformFeePercent": { "type": "number" },
+        "targetMarginPercent": { "type": "number" },
+        "commissionPercent": { "type": "number" },
+        "enabled": { "type": "boolean" },
+        "syncedCount": { "type": "integer" },
+        "lastStatus": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "companyName",
+        "connectorType",
+        "autoPublishMode",
+        "buyerPlanAlignment",
+        "autoCreateSlide",
+        "enabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/shoes/{shoeId}": {
+      "schema": { "$ref": "Shoe" },
+      "description": "Publicly browsable footwear catalog; writable only by verified store owner."
+    },
+    "/shoeEconomics/{shoeId}": {
+      "schema": { "$ref": "ShoeEconomics" },
+      "description": "Owner-only margin, wholesale cost, and supplier link telemetry."
+    },
+    "/storeConfig/{configId}": {
+      "schema": { "$ref": "StoreConfig" },
+      "description": "Publicly readable storefront config and policies; writable only by verified store owner."
+    },
+    "/adminConfig/{docId}": {
+      "schema": { "$ref": "AdminSecurityConfig" },
+      "description": "Owner-only security PIN hash and private store automation settings."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Private customer profile isolated to owner UID or store owner."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "Order" },
+      "description": "Customer orders isolated by userId or accessible to store owner."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "Review" },
+      "description": "Publicly readable product reviews created by email-verified customers."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "Inquiry" },
+      "description": "Customer inquiries isolated to owner UID or store owner."
+    },
+    "/cateringRequests/{requestId}": {
+      "schema": { "$ref": "CateringRequest" },
+      "description": "Bulk/event/team footwear catering arrangement requests isolated to owner UID or store owner."
+    },
+    "/abandonedCarts/{cartId}": {
+      "schema": { "$ref": "AbandonedCart" },
+      "description": "Per-user cart snapshot isolated to cart owner UID or store owner."
+    },
+    "/vipSubscribers/{subId}": {
+      "schema": { "$ref": "VipSubscriber" },
+      "description": "VIP release alerts subscriber isolated to subscriber UID or store owner."
+    },
+    "/adminNotifications/{notifId}": {
+      "schema": { "$ref": "AdminNotification" },
+      "description": "Owner-only operational alerts."
+    },
+    "/supplierImports/{importId}": {
+      "schema": { "$ref": "SupplierImport" },
+      "description": "Owner-only external supplier import queue."
+    },
+    "/automationConnectors/{connectorId}": {
+      "schema": { "$ref": "AutomationConnector" },
+      "description": "Owner-only external supplier/company automation connectors and webhook/API configs."
+    }
+  }
+}
